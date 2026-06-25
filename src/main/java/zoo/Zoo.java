@@ -14,14 +14,17 @@ public class Zoo {
   private static final Logger logger = Logger.getLogger(Zoo.class.getName());
 
   public Zoo(String name) {
+
     logger.info("Zoo erstellt: " + name);
     this.name = name;
   }
 
   public boolean addEnclosure(Enclosure<? extends Animal> enclosure) {
+
     logger.info("addEnclosure aufgerufen: " + enclosure.getName());
 
     boolean result = gehegeListe.add(enclosure);
+
 
     logger.fine("Gehegeanzahl: " + gehegeListe.size());
 
@@ -29,13 +32,16 @@ public class Zoo {
   }
 
   public boolean removeEnclosure(Enclosure<? extends Animal> enclosure) {
+
     logger.info("removeEnclosure aufgerufen: " + enclosure.getName());
 
     boolean result = gehegeListe.remove(enclosure);
 
     if (!result) {
+
       logger.warning("Gehege nicht gefunden zum Entfernen: " + enclosure.getName());
     }
+
 
     logger.fine("Gehegeanzahl: " + gehegeListe.size());
 
@@ -43,7 +49,9 @@ public class Zoo {
   }
 
   public List<Enclosure<? extends Animal>> getEnclosures() {
+
     logger.info("getEnclosures aufgerufen");
+
 
     logger.fine("Anzahl Gehege: " + gehegeListe.size());
 
@@ -51,6 +59,7 @@ public class Zoo {
   }
 
   public Optional<Enclosure<? extends Animal>> findEnclosureByName(String name) {
+
     logger.info("findEnclosureByName aufgerufen: " + name);
 
     return gehegeListe.stream()
@@ -58,12 +67,14 @@ public class Zoo {
         .findFirst()
         .or(
             () -> {
+
               logger.warning("Gehege nicht gefunden: " + name);
               return Optional.empty();
             });
   }
 
   public List<Animal> getAllAnimals() {
+
     logger.info("getAllAnimals aufgerufen");
 
     List<Animal> result =
@@ -72,16 +83,19 @@ public class Zoo {
             .map(a -> (Animal) a)
             .toList();
 
+
     logger.fine("Anzahl Tiere: " + result.size());
 
     return result;
   }
 
   public List<Mammal> getAllMammals() {
+
     logger.info("getAllMammals aufgerufen");
 
     List<Mammal> result =
         getAllAnimals().stream().filter(Mammal.class::isInstance).map(Mammal.class::cast).toList();
+
 
     logger.fine("Anzahl Mammals: " + result.size());
 
@@ -89,9 +103,11 @@ public class Zoo {
   }
 
   public List<Animal> getAnimalsByPredicate(Predicate<Animal> predicate) {
+
     logger.info("getAnimalsByPredicate aufgerufen");
 
     List<Animal> result = getAllAnimals().stream().filter(predicate).toList();
+
 
     logger.fine("Gefilterte Tiere: " + result.size());
 
@@ -99,11 +115,13 @@ public class Zoo {
   }
 
   public Map<Class<? extends Animal>, Long> countAnimalsByType() {
+
     logger.info("countAnimalsByType aufgerufen");
 
     Map<Class<? extends Animal>, Long> result =
         getAllAnimals().stream()
             .collect(Collectors.groupingBy(Animal::getClass, Collectors.counting()));
+
 
     logger.fine("Anzahl Typen: " + result.size());
 
@@ -111,14 +129,17 @@ public class Zoo {
   }
 
   public List<Enclosure<? extends Animal>> getOvercrowdedEnclosures(int limit) {
+
     logger.info("getOvercrowdedEnclosures aufgerufen mit limit: " + limit);
 
     List<Enclosure<? extends Animal>> result =
         gehegeListe.stream().filter(e -> e.getInhabitants().size() > limit).toList();
 
     if (result.isEmpty()) {
+
       logger.warning("Keine überfüllten Gehege gefunden (limit: " + limit + ")");
     }
+
 
     logger.fine("Overcrowded Gehege: " + result.size());
 
@@ -126,6 +147,7 @@ public class Zoo {
   }
 
   public String summary() {
+
     logger.info("summary aufgerufen");
 
     String typeSummary =
@@ -140,6 +162,7 @@ public class Zoo {
             + getAllAnimals().size()
             + " Tieren: "
             + typeSummary;
+
 
     logger.fine("Summary erstellt");
 

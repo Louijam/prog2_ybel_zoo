@@ -7,12 +7,14 @@ import zoo.gehege.*;
 public class Main {
   public static void main(String[] args) {
 
-    // 🔧 Logger Setup
+    // Logger Setup
+
     Logger root = Logger.getLogger("");
     root.setLevel(Level.INFO);
     for (var h : root.getHandlers()) {
       h.setLevel(Level.INFO);
     }
+
 
     Biber biber1 = new Biber("Biber 1");
     Biber biber2 = new Biber("Biber 2");
